@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Gabriel Cermeño - estancia",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8091"
+    }
+  ],
+  "item": [
+    {
+      "name": "Combo listaReservas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/util/listaReservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "util",
+            "listaReservas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Combo listaEstadoEstancia",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/util/listaEstadoEstancia",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "util",
+            "listaEstadoEstancia"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Registrar estancia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reserva\": {\n    \"idReserva\": 1\n  },\n  \"estadoEstancia\": {\n    \"idDataCatalogo\": 16\n  },\n  \"checkInReal\": \"2026-11-27T14:00:00\",\n  \"observaciones\": \"Registro de demostración\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/url/estancia",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "estancia"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consulta por ambos campos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/url/estancia/consulta?a=1&b=16",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "estancia",
+            "consulta"
+          ],
+          "query": [
+            {
+              "key": "a",
+              "value": "1"
+            },
+            {
+              "key": "b",
+              "value": "16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Reporte por estado",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/url/estancia/reporte",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "estancia",
+            "reporte"
+          ]
+        }
+      }
+    }
+  ]
+}
