@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: simulacro-estancia
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: simulacro-estancia-db
+          property: connectionString
+      - key: DEMO_SEED
+        value: "true"
+databases:
+  - name: simulacro-estancia-db
+    plan: free
+    ipAllowList: []
